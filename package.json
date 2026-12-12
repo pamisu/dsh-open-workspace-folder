@@ -1,0 +1,27 @@
+{
+  "name": "dsh-open-workspace-folder",
+  "version": "0.2.0",
+  "private": true,
+  "description": "在左侧栏工作区分组行上加「在文件管理器中打开工作区文件夹」（WSL 下经 wslpath + explorer.exe 打开 Windows 资源管理器）",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./lib/client.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-api-session-controller",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-layout"
+      ]
+    }
+  }
+}
